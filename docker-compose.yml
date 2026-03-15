@@ -1,0 +1,28 @@
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    volumes:
+      - ./backend/app:/app/app
+      - netprobe-data:/app/data
+    networks:
+      - netprobe-network
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    networks:
+      - netprobe-network
+
+networks:
+  netprobe-network:
+    driver: bridge
+
+volumes:
+  netprobe-data:
